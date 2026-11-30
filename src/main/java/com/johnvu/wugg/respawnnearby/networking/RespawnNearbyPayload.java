@@ -1,4 +1,4 @@
-package com.johnvu.wugg.respawnnearby.network;
+package com.johnvu.wugg.respawnnearby.networking;
 
 import java.util.Objects;
 

@@ -1,8 +1,9 @@
 package com.johnvu.wugg.respawnnearby.events.client;
 
 import com.johnvu.wugg.respawnnearby.RespawnNearby;
-import com.johnvu.wugg.respawnnearby.network.RespawnNearbyPayload;
+import com.johnvu.wugg.respawnnearby.networking.RespawnNearbyPayload;
 
+import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.minecraft.client.gui.components.Button;
@@ -13,7 +14,7 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.ScreenEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 
-@EventBusSubscriber(modid = RespawnNearby.MODID)
+@EventBusSubscriber(modid = RespawnNearby.MODID, value = Dist.CLIENT)
 public class OnInitDeathScreenEventHandler {
 
     private static Button currentRespawnNearbyButton = null;
@@ -26,7 +27,7 @@ public class OnInitDeathScreenEventHandler {
 
         DeathScreen ds = (DeathScreen) event.getScreen();
 
-        Component respawnNearbyButtonText = Component.translatable("button.johnvu.wugg.respawn_nearby.respawn_nearby");
+        Component respawnNearbyButtonText = Component.translatable("com.johnvu.wugg.respawn_nearby.respawn_nearby_button_text");
         if (respawnNearbyButtonText != null) {
             delayTicker = 0;
             currentRespawnNearbyButton = Button.builder(

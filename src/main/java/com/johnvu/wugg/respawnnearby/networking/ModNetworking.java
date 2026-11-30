@@ -1,4 +1,4 @@
-package com.johnvu.wugg.respawnnearby.network;
+package com.johnvu.wugg.respawnnearby.networking;
 
 import com.johnvu.wugg.respawnnearby.RespawnNearby;
 import net.minecraft.server.level.ServerPlayer;
@@ -13,7 +13,7 @@ import java.util.Set;
 import java.util.UUID;
 
 @EventBusSubscriber(modid = RespawnNearby.MODID)
-public class ModNetworking{
+public class ModNetworking {
 
     private static final Set<UUID> NEARBY_RESPAWN_REQUESTS = new HashSet<>();
 
