@@ -1,11 +1,12 @@
-package com.johnvu.wugg.respawnnearby.events.client;
-
-import com.johnvu.wugg.respawnnearby.RespawnNearby;
-import com.johnvu.wugg.respawnnearby.networking.RespawnNearbyPayload;
+package com.johnvu.wugg.respawn_nearby.events.client;
 
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+
+import com.johnvu.wugg.respawn_nearby.RespawnNearby;
+import com.johnvu.wugg.respawn_nearby.networking.RespawnNearbyPayload;
+
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.DeathScreen;
 import net.minecraft.client.player.LocalPlayer;

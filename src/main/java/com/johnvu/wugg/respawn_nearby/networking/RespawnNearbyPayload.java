@@ -1,8 +1,8 @@
-package com.johnvu.wugg.respawnnearby.networking;
+package com.johnvu.wugg.respawn_nearby.networking;
 
 import java.util.Objects;
 
-import com.johnvu.wugg.respawnnearby.RespawnNearby;
+import com.johnvu.wugg.respawn_nearby.RespawnNearby;
 
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;

@@ -1,4 +1,4 @@
-package com.johnvu.wugg.respawnnearby;
+package com.johnvu.wugg.respawn_nearby;
 
 import net.neoforged.neoforge.common.ModConfigSpec;
 

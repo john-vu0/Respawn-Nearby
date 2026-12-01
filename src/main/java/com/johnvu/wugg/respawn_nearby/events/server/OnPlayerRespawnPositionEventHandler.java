@@ -1,8 +1,8 @@
-package com.johnvu.wugg.respawnnearby.events.server;
+package com.johnvu.wugg.respawn_nearby.events.server;
 
-import com.johnvu.wugg.respawnnearby.RespawnNearby;
-import com.johnvu.wugg.respawnnearby.common.RespawnPositionLocator;
-import com.johnvu.wugg.respawnnearby.networking.ModNetworking;
+import com.johnvu.wugg.respawn_nearby.RespawnNearby;
+import com.johnvu.wugg.respawn_nearby.common.RespawnPositionLocator;
+import com.johnvu.wugg.respawn_nearby.networking.ModNetworking;
 
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;

@@ -1,11 +1,11 @@
-package com.johnvu.wugg.respawnnearby.common;
+package com.johnvu.wugg.respawn_nearby.common;
 
 import java.util.HashSet;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-import com.johnvu.wugg.respawnnearby.RespawnNearby;
+import com.johnvu.wugg.respawn_nearby.RespawnNearby;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.SectionPos;

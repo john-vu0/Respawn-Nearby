@@ -1,9 +1,11 @@
 # Respawn Nearby
 
-A Minecraft mod for Minecraft 1.21.1 for NeoForge. It allows a player to respawn nearby their death location.
+A server-sided and client sided NeoForge mod for Minecraft 1.21.1.
 
-Server-sided and client sided.
+It allows a player to respawn near their death location.
+
+The goal of this mod is to prevent the annoyance of having to navigate all the way back to a far away death location.
 
 # Features
 
-Adds a button in the death screen to respawn nearby, subject to some conditions.
+Adds a button in the death screen to respawn nearby.

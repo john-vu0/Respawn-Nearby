@@ -1,4 +1,4 @@
-package com.johnvu.wugg.respawnnearby;
+package com.johnvu.wugg.respawn_nearby;
 
 import net.minecraft.client.Minecraft;
 import net.neoforged.api.distmarker.Dist;

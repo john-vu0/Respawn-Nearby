@@ -1,6 +1,5 @@
-package com.johnvu.wugg.respawnnearby.networking;
+package com.johnvu.wugg.respawn_nearby.networking;
 
-import com.johnvu.wugg.respawnnearby.RespawnNearby;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -11,6 +10,8 @@ import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;
+
+import com.johnvu.wugg.respawn_nearby.RespawnNearby;
 
 @EventBusSubscriber(modid = RespawnNearby.MODID)
 public class ModNetworking {
