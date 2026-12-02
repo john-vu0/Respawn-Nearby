@@ -17,7 +17,6 @@ import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.status.ChunkStatus;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.common.NeoForge;
 
 public class RespawnPositionLocator {
 
@@ -57,21 +56,19 @@ public class RespawnPositionLocator {
 
             double value = Math.abs(playerPos.y() - y) + (Math.random() - 0.5) * (maxHeight + maxDepth);
             if (bestPosition == null || value < minValue) {
-                bestPosition = new Vec3(newX, y, newZ);
+                bestPosition = new Vec3(newX + 0.5, y, newZ + 0.5);
                 minValue = value;
 
-                if (value < 16) {
-                    // If we found a good enough spot early
-                    RespawnNearby.LOGGER.debug("" + i);
+                if (value < 16 && isPlayerSpawnBlockSafe(level, newX, y.intValue(), newZ)) {
+                    RespawnNearby.LOGGER
+                            .debug("C: Respawn position: " + bestPosition + " (minValue: " + minValue + ")");
                     break;
                 }
             }
-            RespawnNearby.LOGGER.debug("" + i);
         }
 
-        if (bestPosition == null)
-
-        {
+        RespawnNearby.LOGGER.debug("A: Respawn position: " + bestPosition + " (minValue: " + minValue + ")");
+        if (bestPosition == null) {
             // Random surface as fallback
             int newX = (int) playerPos.x();
             int newY = (int) playerPos.y();
@@ -84,11 +81,11 @@ public class RespawnPositionLocator {
                 newZ = (int) (playerPos.z + randomHorizontalDirection.z);
                 newY = (int) getSurfaceHeightY(level, newX, (int) playerPos.y(), newZ);
 
-            } while (!isPlayerSpawnBlockSafe(level, newX, newY, newZ));
+            } while (!checkedLocations.add(new Vec3i(newX, newY, newZ)) || !isPlayerSpawnBlockSafe(level, newX, newY, newZ));
 
             return new Vec3(newX + 0.5, newY + 1, newZ + 0.5);
         }
-
+        RespawnNearby.LOGGER.debug("B: Respawn position: " + bestPosition + " (minValue: " + minValue + ")");
         return bestPosition;
     }
 
@@ -102,13 +99,10 @@ public class RespawnPositionLocator {
 
             // Goes down to find a floor
             BlockPos randomBlockPos = new BlockPos(blockX, (int) randomY, blockZ);
-            BlockState block = chunk.getBlockState(randomBlockPos);
-            while (!isPlayerSpawnBlockSafe(level, block, randomBlockPos) && randomBlockPos.getY() >= minY) {
+            while (!isPlayerSpawnBlockSafe(level, randomBlockPos) && randomBlockPos.getY() >= minY) {
                 randomBlockPos = randomBlockPos.below(1);
                 if (randomBlockPos == null)
                     break;
-                block = chunk.getBlockState(randomBlockPos);
-                level.setBlock(randomBlockPos, Blocks.GLOWSTONE.defaultBlockState(), 0);
             }
             if (randomBlockPos != null && randomBlockPos.getY() >= minY)
                 return Double.valueOf(randomBlockPos.getY());
@@ -118,27 +112,23 @@ public class RespawnPositionLocator {
     }
 
     private static boolean isPlayerSpawnBlockSafe(@Nonnull ServerLevel level, int blockX, int blockY, int blockZ) {
-        ChunkAccess chunk = getChunk(level, blockX, blockZ);
-        BlockPos blockPos = new BlockPos(blockX, blockY, blockZ);
-        if (chunk != null)
-            return isPlayerSpawnBlockSafe(level, chunk.getBlockState(blockPos), blockPos);
-        return false;
+        return isPlayerSpawnBlockSafe(level, new BlockPos(blockX, blockY, blockZ));
     }
 
-    private static boolean isPlayerSpawnBlockSafe(@Nonnull ServerLevel level, BlockState block,
-            @Nonnull BlockPos blockPos) {
+    private static boolean isPlayerSpawnBlockSafe(@Nonnull ServerLevel level, @Nonnull BlockPos blockPos) {
+        BlockState block = level.getBlockState(blockPos);
         if (block.getCollisionShape(level, blockPos).isEmpty()) {
             return false;
         }
 
         BlockPos oneAbove = blockPos.above(1);
-        if (oneAbove != null) {
-            if (block.getCollisionShape(level, oneAbove).isEmpty()) {
-                BlockPos twoAbove = blockPos.above(2);
-                if (twoAbove != null) {
-                    return block.getCollisionShape(level, twoAbove).isEmpty();
-                }
-            }
+        if (oneAbove == null || !level.getBlockState(oneAbove).getCollisionShape(level, oneAbove).isEmpty()) {
+            return false;
+        }
+
+        BlockPos twoAbove = blockPos.above(2);
+        if (twoAbove == null || !level.getBlockState(twoAbove).getCollisionShape(level, twoAbove).isEmpty()) {
+            return false;
         }
 
         return true;
